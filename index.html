@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS 0.2</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div>
+        <div class="logo">A T L A S</div>
+        <div class="subtitle">ADVANCED PERSONAL INTELLIGENCE SYSTEM</div>
+      </div>
+      <div class="system-status">
+        <span class="status-dot"></span>
+        SYSTEM ONLINE
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="core">
+          <div class="core-ring ring-one"></div>
+          <div class="core-ring ring-two"></div>
+          <div class="core-ring ring-three"></div>
+          <div class="core-center">A</div>
+        </div>
+
+        <div class="hero-title">ATLAS INTERFACE</div>
+        <div class="hero-subtitle">PERSONAL COMMAND CENTER</div>
+        <div class="hero-status">ALL SYSTEMS OPERATIONAL</div>
+      </section>
+
+      <section class="dashboard">
+        <div class="panel">
+          <div class="panel-label">LOCAL TIME</div>
+          <div class="panel-value" id="clock">--:--:--</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">SYSTEM DATE</div>
+          <div class="panel-value" id="date">Loading...</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">AI CONNECTION</div>
+          <div class="panel-value offline">NOT CONNECTED</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">VERSION</div>
+          <div class="panel-value">ATLAS 0.2</div>
+        </div>
+      </section>
+
+      <section class="chat">
+        <div class="chat-heading">
+          <div>
+            <div class="panel-label">COMMUNICATION TERMINAL</div>
+            <div class="chat-title">ATLAS ASSISTANT</div>
+          </div>
+          <div class="live-label">● LIVE</div>
+        </div>
+
+        <div class="messages" id="messages">
+          <div class="message atlas">
+            <strong>ATLAS</strong>
+            <div>system online what will we be doing today sir?</div>
+          </div>
+        </div>
+
+        
+<div class="input-area">
+  <input
+    id="command"
+    placeholder="Enter your message..."
+    autocomplete="off"
+  >
+
+  <button id="send">SEND ↗</button>
+  <button id="voice" type="button">🎙 VOICE</button>
+</div>
+
+
+      </section>
+
+      <section class="command-section">
+        <div class="panel-label">QUICK COMMANDS</div>
+        <div class="quick-buttons">
+          <button class="quick-button" data-command="help">HELP</button>
+          <button class="quick-button" data-command="time">TIME</button>
+          <button class="quick-button" data-command="about">ABOUT</button>
+          <button class="quick-button" data-command="clear">CLEAR CHAT</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      ATLAS 0.2 · PERSONAL INTELLIGENCE PROJECT · DEVELOPMENT BUILD
+    </footer>
+
+  </div>
+</body>
+</html>
