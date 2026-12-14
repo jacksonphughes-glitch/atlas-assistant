@@ -1,0 +1,716 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 15%, #102b43 0%, transparent 50%), #050a13;
+  color: #e5f5ff;
+  font-family: Arial, sans-serif;
+  padding: 25px 15px;
+}
+
+.app {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10px;
+  border-bottom: 1px solid #17405b;
+}
+
+.logo {
+  color: #61dfff;
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  text-shadow: 0 0 18px #16bce8;
+}
+
+.subtitle, .panel-label {
+  color: #6c9ab5;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 7px;
+}
+
+.system-status, .live-label {
+  color: #55e6b0;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #55e6b0;
+  box-shadow: 0 0 12px #55e6b0;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 10px 25px;
+}
+
+.core {
+  width: 165px;
+  height: 165px;
+  margin: 0 auto 20px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.core-ring {
+  position: absolute;
+  border: 1px solid #25bce8;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #087fa9;
+}
+
+.ring-one {
+  inset: 0;
+  border-style: dashed;
+  animation: rotate 18s linear infinite;
+}
+
+.ring-two {
+  inset: 13px;
+  border-color: #57e3ff;
+  animation: rotate 12s linear infinite reverse;
+}
+
+.ring-three {
+  inset: 27px;
+  border-style: dotted;
+  animation: rotate 22s linear infinite;
+}
+
+.core-center {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #102d43;
+  border: 2px solid #53dfff;
+  color: #75e7ff;
+  font-size: 35px;
+  font-weight: bold;
+  box-shadow: 0 0 35px #087fa9;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-title {
+  color: #69dfff;
+  letter-spacing: 4px;
+  font-size: 17px;
+}
+
+.hero-subtitle {
+  color: #7795ae;
+  letter-spacing: 3px;
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+.hero-status {
+  color: #55e6b0;
+  font-size: 10px;
+  margin-top: 14px;
+  letter-spacing: 2px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.panel, .chat {
+  background: rgba(13, 29, 46, 0.88);
+  border: 1px solid #1d4965;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: inset 0 0 18px rgba(15, 140, 190, 0.04);
+}
+
+.panel-value {
+  font-size: 19px;
+  margin-top: 13px;
+  color: #d8f5ff;
+}
+
+.offline {
+  color: #ffcb76;
+  font-size: 13px;
+}
+
+.chat {
+  margin-top: 25px;
+}
+
+.chat-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #1d4965;
+}
+
+.chat-title {
+  color: #65dfff;
+  margin-top: 7px;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.messages {
+  height: 280px;
+  overflow-y: auto;
+  padding: 10px 0;
+}
+
+.message {
+  background: #142b40;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 7px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.message strong {
+  display: block;
+  color: #65dfff;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.user {
+  border-left: 3px solid #42bde9;
+}
+
+.atlas {
+  border-left: 3px solid #55e6b0;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  background: #071321;
+  border: 1px solid #24516e;
+  border-radius: 7px;
+  color: white;
+  outline: none;
+}
+
+input:focus {
+  border-color: #52dfff;
+  box-shadow: 0 0 10px #087fa9;
+}
+
+button {
+  background: #087fa9;
+  color: white;
+  border: 1px solid #36bde8;
+  border-radius: 7px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #0da6d5;
+  box-shadow: 0 0 15px #087fa9;
+}
+
+.command-section {
+  margin-top: 25px;
+}
+
+.quick-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.quick-button {
+  background: #0d1d2e;
+  border-color: #1d4965;
+  color: #65dfff;
+  font-size: 11px;
+}
+
+footer {
+  text-align: center;
+  color: #52718a;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin: 30px 0 10px;
+}
+
+@media(max-width: 650px) {
+  .dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .topbar {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+}
+
+@media(max-width: 380px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .input-area {
+    flex-direction: column;
+  }
+}
+
+/* =================================
+ATLAS HOLOGRAPHIC INTERFACE UPGRADE
+================================= */
+body {
+  background-color: #020711;
+  background-image: linear-gradient(rgba(0, 180, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 180, 255, .045) 1px, transparent 1px), radial-gradient(ellipse at 50% 35%, #10304c 0%, #071321 45%, #020711 100%);
+  background-size: 35px 35px, 35px 35px, cover;
+  overflow-x: hidden;
+}
+
+.app {
+  max-width: 1200px;
+  position: relative;
+}
+
+.topbar {
+  border-bottom: 1px solid #147ba0;
+  box-shadow: 0 8px 30px rgba(0, 180, 255, .08);
+}
+
+.logo {
+  font-size: 40px;
+  letter-spacing: 12px;
+  text-shadow: 0 0 10px #00cfff, 0 0 30px #008cff, 0 0 60px #0066aa;
+}
+
+.hero {
+  position: relative;
+  padding: 55px 10px 40px;
+  border-bottom: 1px solid rgba(0, 190, 255, .2);
+}
+
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #00d9ff);
+  box-shadow: 0 0 12px #00cfff;
+}
+
+.hero::before {
+  left: 0;
+}
+
+.hero::after {
+  right: 0;
+  transform: rotate(180deg);
+}
+
+.core {
+  width: 230px;
+  height: 230px;
+  filter: drop-shadow(0 0 20px #00aaff);
+}
+
+.core-ring {
+  border-width: 2px;
+  border-color: #00d9ff;
+  box-shadow: 0 0 12px #00cfff, inset 0 0 12px rgba(0, 200, 255, .3);
+}
+
+.ring-one {
+  border-style: dashed;
+  animation: rotate 16s linear infinite;
+}
+
+.ring-two {
+  inset: 18px;
+  border-width: 1px;
+  border-color: #65edff;
+  animation: rotate 9s linear infinite reverse;
+}
+
+.ring-three {
+  inset: 38px;
+  border-style: dotted;
+  animation: rotate 25s linear infinite;
+}
+
+.core-center {
+  width: 105px;
+  height: 105px;
+  font-size: 48px;
+  background: radial-gradient(circle, #17658a, #06182c 75%);
+  border: 2px solid #7beaff;
+  box-shadow: 0 0 15px #00cfff, 0 0 35px #008cff, inset 0 0 25px #00aaff;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px #00cfff, 0 0 35px #008cff;
+  }
+
+  50% {
+    box-shadow: 0 0 30px #00eaff, 0 0 65px #008cff;
+  }
+}
+
+.hero-title {
+  font-size: 22px;
+  text-shadow: 0 0 15px #00bfff;
+  letter-spacing: 6px;
+}
+
+.hero-status {
+  text-shadow: 0 0 12px #55e6b0;
+}
+
+.dashboard {
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.panel, .chat {
+  background: linear-gradient( 135deg, rgba(12, 39, 62, .92), rgba(3, 14, 27, .96));
+  border: 1px solid rgba(0, 190, 255, .4);
+  border-radius: 4px;
+  box-shadow: 0 0 15px rgba(0, 170, 255, .08), inset 0 0 25px rgba(0, 160, 255, .05);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before, .chat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35px;
+  height: 2px;
+  background: #00dfff;
+  box-shadow: 0 0 12px #00dfff;
+}
+
+.panel:hover {
+  border-color: #00dfff;
+  box-shadow: 0 0 20px rgba(0, 200, 255, .2);
+}
+
+.panel-label {
+  color: #54dfff;
+  text-shadow: 0 0 8px #008cff;
+}
+
+.panel-value {
+  text-shadow: 0 0 12px rgba(0, 180, 255, .5);
+}
+
+.chat {
+  margin-top: 30px;
+  padding: 24px;
+}
+
+.chat-heading {
+  border-bottom: 1px solid #176184;
+}
+
+.chat-title {
+  text-shadow: 0 0 12px #00cfff;
+}
+
+.messages {
+  background: rgba(0, 8, 18, .45);
+  border: 1px solid rgba(0, 160, 255, .12);
+  margin: 15px 0;
+  padding: 15px;
+}
+
+.message {
+  background: rgba(13, 48, 72, .8);
+  border-radius: 3px;
+  border: 1px solid rgba(0, 170, 255, .16);
+}
+
+.atlas {
+  border-left: 3px solid #55e6b0;
+  box-shadow: -5px 0 15px rgba(85, 230, 176, .08);
+}
+
+.user {
+  border-left: 3px solid #00cfff;
+}
+
+input {
+  background: rgba(2, 12, 24, .95);
+  border: 1px solid #087fa9;
+  border-radius: 3px;
+}
+
+button {
+  border-radius: 3px;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #087fa9, #075477);
+  box-shadow: 0 0 12px rgba(0, 180, 255, .2);
+}
+
+button:hover {
+  box-shadow: 0 0 22px rgba(0, 200, 255, .6);
+  transform: translateY(-1px);
+}
+
+.quick-button {
+  background: rgba(4, 23, 40, .95);
+  border: 1px solid #087fa9;
+}
+
+footer {
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px #087fa9;
+}
+
+/* Moving holographic scan effect */
+.app::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: repeating-linear-gradient( to bottom, transparent 0px, transparent 4px, rgba(0, 180, 255, .018) 5px);
+}
+
+/* Mobile adjustment */
+@media(max-width: 650px) {
+  .hero::before, .hero::after {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .core-ring, .core-center {
+    animation: none;
+  }
+}
+
+/* ATLAS REACTIVE AI CORE */
+.core.processing {
+  filter: drop-shadow(0 0 35px #00eaff);
+  transform: scale(1.08);
+  transition: transform 0.3s ease;
+}
+
+.core.processing .core-center {
+  background: radial-gradient(circle, #24bde8, #06304c);
+  box-shadow: 0 0 30px #00eaff, 0 0 70px #008cff, inset 0 0 30px #00eaff;
+}
+
+.core.processing .ring-one {
+  animation-duration: 3s;
+}
+
+.core.processing .ring-two {
+  animation-duration: 2s;
+}
+
+.core.processing .ring-three {
+  animation-duration: 4s;
+}
+
+.core {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* =================================
+ATLAS 0.3 - HOLOGRAPHIC HUD
+================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 25%;
+  height: 1px;
+  background: linear-gradient( 90deg, transparent, #00eaff, transparent);
+  box-shadow: 0 0 15px #00eaff;
+}
+
+.hero::before {
+  left: 0;
+}
+
+.hero::after {
+  right: 0;
+}
+
+.core {
+  position: relative;
+  isolation: isolate;
+}
+
+.core::before {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  border: 1px dashed rgba(0, 234, 255, 0.5);
+  border-radius: 50%;
+  animation: hudSpin 20s linear infinite;
+}
+
+.core::after {
+  content: "";
+  position: absolute;
+  inset: -45px;
+  border: 1px solid rgba(0, 140, 255, 0.2);
+  border-radius: 50%;
+  animation: hudSpin 30s linear infinite reverse;
+}
+
+@keyframes hudSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Scanning beam */
+.core-center {
+  position: relative;
+  overflow: hidden;
+}
+
+.core-center::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -100%;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient( transparent, rgba(0, 234, 255, 0.45), transparent);
+  animation: coreScan 4s linear infinite;
+}
+
+@keyframes coreScan {
+  from {
+    top: -100%;
+  }
+
+  to {
+    top: 150%;
+  }
+}
+
+/* HUD panels */
+.panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  height: 2px;
+  background: #00eaff;
+  box-shadow: 0 0 12px #00eaff;
+  animation: panelGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes panelGlow {
+  from {
+    width: 15%;
+    opacity: 0.4;
+  }
+
+  to {
+    width: 75%;
+    opacity: 1;
+  }
+}
+
+/* Moving scan line */
+.app {
+  position: relative;
+}
+
+.messages {
+  scroll-behavior: smooth;
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .core::before, .core::after, .core-center::after, .panel::after {
+    animation: none;
+  }
+}
+
+/* ATLAS VOICE INTERFACE */
+#voice {
+  background: rgba(0, 234, 255, 0.12);
+  border: 1px solid #00eaff;
+  color: #00eaff;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+#voice:hover {
+  background: #00eaff;
+  color: #00111c;
+  box-shadow: 0 0 20px #00eaff;
+}
+
+#voice.listening {
+  background: #00eaff;
+  color: #00111c;
+  box-shadow: 0 0 25px #00eaff;
+}
+
+.input-area {
+  flex-wrap: wrap;
+}
