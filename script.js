@@ -64,6 +64,34 @@ function addMessage(name, text, type) {
 // Local command system
 function respond(command) {
   const words = command.toLowerCase().trim();
+  
+  // ATLAS PERSONAL MEMORY COMMANDS
+
+  if (words.startsWith("remember ")) {
+    const information = command.slice(9).trim();
+
+    if (!information) {
+      return "Please tell me what to remember, sir.";
+    }
+
+    return rememberInformation(information);
+  }
+
+  if (
+    words === "what do you remember" ||
+    words === "show memories" ||
+    words === "recall memories"
+  ) {
+    return recallMemories();
+  }
+
+  if (
+    words === "forget everything" ||
+    words === "clear memories"
+  ) {
+    return forgetMemories();
+  }
+
 
   if (words === "hello" || words === "hi") {
     return "Hello sir! What are we working on today?";
@@ -257,3 +285,64 @@ voice.addEventListener("click", function() {
 });
 
 console.log("ATLAS VOICE SYSTEM READY");
+
+
+// ========================================
+// ATLAS 1.0 - PERSONAL MEMORY SYSTEM
+// ========================================
+
+const ATLAS_MEMORY_KEY = "atlas_personal_memory";
+
+function getMemories() {
+  try {
+    return JSON.parse(
+      localStorage.getItem(ATLAS_MEMORY_KEY) || "[]"
+    );
+  } catch (error) {
+    console.error("ATLAS MEMORY ERROR:", error);
+    return [];
+  }
+}
+
+function saveMemories(memories) {
+  localStorage.setItem(
+    ATLAS_MEMORY_KEY,
+    JSON.stringify(memories)
+  );
+}
+
+function rememberInformation(information) {
+  const memories = getMemories();
+
+  memories.push({
+    id: Date.now(),
+    information: information,
+    savedAt: new Date().toISOString()
+  });
+
+  saveMemories(memories);
+
+  return "I have saved that to my personal memory, sir.";
+}
+
+function recallMemories() {
+  const memories = getMemories();
+
+  if (memories.length === 0) {
+    return "My personal memory is currently empty, sir.";
+  }
+
+  return "Here is what I remember, sir:\n" +
+    memories.map((memory, index) =>
+      (index + 1) + ". " + memory.information
+    ).join("\n");
+}
+
+function forgetMemories() {
+  localStorage.removeItem(ATLAS_MEMORY_KEY);
+
+  return "My saved personal memories have been cleared, sir.";
+}
+
+console.log("ATLAS 1.0 PERSONAL MEMORY SYSTEM ONLINE");
+
