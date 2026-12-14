@@ -1,5 +1,5 @@
 
-console.log("ATLAS 0.2 systems loaded");
+console.log("ATLAS 0.3 systems loaded");
 
 // ATLAS identity
 const ATLAS_INSTRUCTIONS = `
@@ -18,6 +18,10 @@ Help sir learn, invent, organize projects,
 solve problems, and bring ideas to life.
 `;
 
+// Cloudflare backend
+const ATLAS_BACKEND =
+  "https://atlas-ai-backend.jacksonphughes.workers.dev";
+
 // Page elements
 const clock = document.getElementById("clock");
 const date = document.getElementById("date");
@@ -25,13 +29,13 @@ const messages = document.getElementById("messages");
 const input = document.getElementById("command");
 const send = document.getElementById("send");
 const voice = document.getElementById("voice");
-console.log("ATLAS VOICE ELEMENT:", voice);
 const core = document.querySelector(".core");
+
+console.log("ATLAS VOICE ELEMENT:", voice);
 
 // Update clock
 function updateTime() {
   const now = new Date();
-
   clock.textContent = now.toLocaleTimeString();
   date.textContent = now.toLocaleDateString();
 }
@@ -57,7 +61,7 @@ function addMessage(name, text, type) {
   messages.scrollTop = messages.scrollHeight;
 }
 
-// Basic command system
+// Local command system
 function respond(command) {
   const words = command.toLowerCase().trim();
 
@@ -78,7 +82,7 @@ function respond(command) {
   }
 
   if (words === "about") {
-    return "I am ATLAS 0.2, your personal assistant prototype. My AI connection is not installed yet.";
+    return "I am ATLAS 0.3, your personal assistant prototype. My AI connection is being developed.";
   }
 
   if (words.startsWith("add ")) {
@@ -102,29 +106,71 @@ function respond(command) {
     return "Conversation cleared. Ready for your next command, sir.";
   }
 
-  return "That capability is not connected yet, sir. My AI upgrade is coming soon.";
+  // Unknown commands go to the backend
+  return null;
+}
+
+// Communicate with Cloudflare
+async function askBackend(message) {
+  const response = await fetch(ATLAS_BACKEND, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: message
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error("Backend returned status " + response.status);
+  }
+
+  const data = await response.json();
+
+  if (!data.reply) {
+    throw new Error("No reply received from backend.");
+  }
+
+  return data.reply;
 }
 
 // Send message
-function sendCommand() {
+async function sendCommand() {
   const command = input.value.trim();
 
-  if (!command) return;
+  if (!command || send.disabled) return;
 
   core.classList.add("processing");
-
   addMessage("YOU", command, "user");
 
-  const answer = respond(command);
-  addMessage("ATLAS", answer, "atlas");
-  speak(answer);
-
   input.value = "";
-  input.focus();
+  send.disabled = true;
 
-  setTimeout(() => {
+  try {
+    let answer = respond(command);
+
+    if (answer === null) {
+      answer = await askBackend(command);
+    }
+
+    addMessage("ATLAS", answer, "atlas");
+    speak(answer);
+
+  } catch (error) {
+    console.error("ATLAS CONNECTION ERROR:", error);
+
+    const errorMessage =
+      "I'm having trouble reaching my backend, sir. Please try again.";
+
+    addMessage("ATLAS", errorMessage, "atlas");
+    speak(errorMessage);
+
+  } finally {
+    send.disabled = false;
+    input.focus();
     core.classList.remove("processing");
-  }, 1500);
+  }
 }
 
 // Send button
@@ -163,18 +209,12 @@ function speak(text) {
   window.speechSynthesis.speak(speech);
 }
 
-
-
-
-
- // ATLAS VOICE RECOGNITION SYSTEM
-
+// ATLAS voice recognition
 const Speech =
   window.SpeechRecognition ||
   window.webkitSpeechRecognition;
 
-voice.addEventListener("click", function startAtlasVoice() {
-
+voice.addEventListener("click", function() {
   console.log("ATLAS BUTTON CLICKED");
 
   if (!Speech) {
@@ -214,7 +254,6 @@ voice.addEventListener("click", function startAtlasVoice() {
   };
 
   recognition.start();
-
 });
 
 console.log("ATLAS VOICE SYSTEM READY");
