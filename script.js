@@ -506,3 +506,149 @@ renderNotes();
 
 console.log("ATLAS NOTES CENTER ONLINE");
 
+
+// ========================================
+// ATLAS 1.0 - TASK MANAGEMENT ENGINE
+// ========================================
+
+const ATLAS_TASKS_KEY = "atlas_saved_tasks";
+
+function getTasks() {
+  try {
+    return JSON.parse(
+      localStorage.getItem(ATLAS_TASKS_KEY) || "[]"
+    );
+  } catch (error) {
+    console.error("ATLAS TASK ERROR:", error);
+    return [];
+  }
+}
+
+function saveTasks(tasks) {
+  localStorage.setItem(
+    ATLAS_TASKS_KEY,
+    JSON.stringify(tasks)
+  );
+}
+
+function renderTasks() {
+  const tasks = getTasks();
+
+  const list = document.getElementById("tasksList");
+  const total = document.getElementById("totalTasks");
+  const completed = document.getElementById("completedTasks");
+  const pending = document.getElementById("pendingTasks");
+
+  if (!list || !total || !completed || !pending) return;
+
+  const completedCount = tasks.filter(task => task.completed).length;
+
+  total.textContent = tasks.length;
+  completed.textContent = completedCount;
+  pending.textContent = tasks.length - completedCount;
+
+  list.replaceChildren();
+
+  if (tasks.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty-tasks";
+    empty.textContent = "No missions currently assigned.";
+    list.appendChild(empty);
+    return;
+  }
+
+  tasks.forEach(task => {
+    const card = document.createElement("div");
+    card.className = "task-card" +
+      (task.completed ? " completed" : "");
+
+    const title = document.createElement("h4");
+    title.textContent = task.title;
+
+    const description = document.createElement("p");
+    description.textContent = task.description;
+
+    const actions = document.createElement("div");
+    actions.className = "task-actions";
+
+    const toggle = document.createElement("button");
+    toggle.textContent = task.completed
+      ? "REOPEN"
+      : "COMPLETE";
+    toggle.dataset.action = "toggle";
+    toggle.dataset.id = task.id;
+
+    const remove = document.createElement("button");
+    remove.textContent = "DELETE";
+    remove.className = "task-delete";
+    remove.dataset.action = "delete";
+    remove.dataset.id = task.id;
+
+    actions.append(toggle, remove);
+    card.append(title, description, actions);
+    list.appendChild(card);
+  });
+}
+
+// Add a new task
+document.getElementById("addTask").addEventListener("click", () => {
+  const titleInput = document.getElementById("taskTitle");
+  const descriptionInput = document.getElementById("taskDescription");
+
+  const title = titleInput.value.trim();
+  const description = descriptionInput.value.trim();
+
+  if (!title) {
+    alert("Please enter a mission title, sir.");
+    return;
+  }
+
+  const tasks = getTasks();
+
+  tasks.unshift({
+    id: Date.now(),
+    title: title,
+    description: description,
+    completed: false
+  });
+
+  saveTasks(tasks);
+
+  titleInput.value = "";
+  descriptionInput.value = "";
+
+  renderTasks();
+});
+
+// Complete, reopen, or delete tasks
+document.getElementById("tasksList").addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+
+  if (!button) return;
+
+  const taskId = Number(button.dataset.id);
+  const action = button.dataset.action;
+  const tasks = getTasks();
+
+  if (action === "toggle") {
+    const task = tasks.find(item => item.id === taskId);
+
+    if (task) {
+      task.completed = !task.completed;
+      saveTasks(tasks);
+    }
+  }
+
+  if (action === "delete") {
+    if (!confirm("Delete this mission, sir?")) return;
+
+    saveTasks(tasks.filter(item => item.id !== taskId));
+  }
+
+  renderTasks();
+});
+
+// Load tasks when ATLAS opens
+renderTasks();
+
+console.log("ATLAS MISSION CONTROL ONLINE");
