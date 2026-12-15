@@ -305,7 +305,7 @@ function getMemories() {
 }
 
 function saveMemories(memories) {
-  localStorage.setItem(
+  localStorage.setItem(updateDashboard();
     ATLAS_MEMORY_KEY,
     JSON.stringify(memories)
   );
@@ -339,7 +339,7 @@ function recallMemories() {
 }
 
 function forgetMemories() {
-  localStorage.removeItem(ATLAS_MEMORY_KEY);
+  localStorage.removeItem(ATLAS_MEMORY_KEY);updateDashboard();
 
   return "My saved personal memories have been cleared, sir.";
 }
@@ -366,7 +366,7 @@ function getNotes() {
 }
 
 function saveNotes(notes) {
-  localStorage.setItem(
+  localStorage.setItem(updateDashboard();
     ATLAS_NOTES_KEY,
     JSON.stringify(notes)
   );
@@ -525,7 +525,7 @@ function getTasks() {
 }
 
 function saveTasks(tasks) {
-  localStorage.setItem(
+  localStorage.setItem(updateDashboard();
     ATLAS_TASKS_KEY,
     JSON.stringify(tasks)
   );
@@ -652,3 +652,55 @@ document.getElementById("tasksList").addEventListener("click", event => {
 renderTasks();
 
 console.log("ATLAS MISSION CONTROL ONLINE");
+
+
+// ========================================
+// ATLAS 1.1 - LIVE COMMAND CENTER
+// ========================================
+
+function updateDashboard() {
+  const memories = getMemories();
+  const notes = getNotes();
+  const tasks = getTasks();
+
+  const completed = tasks.filter(
+    task => task.completed
+  ).length;
+
+  const progress = tasks.length > 0
+    ? Math.round((completed / tasks.length) * 100)
+    : 0;
+
+  const memoryDisplay =
+    document.getElementById("dashboardMemories");
+
+  const notesDisplay =
+    document.getElementById("dashboardNotes");
+
+  const tasksDisplay =
+    document.getElementById("dashboardTasks");
+
+  const completedDisplay =
+    document.getElementById("dashboardCompleted");
+
+  const progressDisplay =
+    document.getElementById("dashboardProgress");
+
+  const progressBar =
+    document.getElementById("dashboardProgressBar");
+
+  if (!memoryDisplay) return;
+
+  memoryDisplay.textContent = memories.length;
+  notesDisplay.textContent = notes.length;
+  tasksDisplay.textContent = tasks.length;
+  completedDisplay.textContent = completed;
+
+  progressDisplay.textContent = progress + "%";
+  progressBar.style.width = progress + "%";
+}
+
+// Initial dashboard update
+updateDashboard();
+
+console.log("ATLAS COMMAND CENTER ONLINE");
