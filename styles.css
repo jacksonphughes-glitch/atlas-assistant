@@ -870,3 +870,198 @@ ATLAS 0.3 - HOLOGRAPHIC HUD
     flex-direction: column;
   }
 }
+
+/* ========================================
+   ATLAS 1.0 - MISSION CONTROL
+======================================== */
+
+.tasks-panel {
+  width: 100%;
+  max-width: 1050px;
+  margin: 35px auto;
+  padding: 25px;
+  background: rgba(5, 20, 35, 0.92);
+  border: 1px solid rgba(0, 225, 255, 0.35);
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0, 190, 255, 0.08);
+}
+
+.tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.tasks-header h2 {
+  color: #00eaff;
+  letter-spacing: 3px;
+  margin: 0;
+  font-size: 21px;
+}
+
+.tasks-header p {
+  color: #7898ad;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.tasks-status {
+  color: #00ffb3;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.task-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-editor input,
+.task-editor textarea {
+  width: 100%;
+  padding: 14px;
+  color: #e5f5ff;
+  background: #071421;
+  border: 1px solid rgba(0, 225, 255, 0.25);
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.task-editor input:focus,
+.task-editor textarea:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 12px rgba(0, 225, 255, 0.12);
+}
+
+.task-editor textarea {
+  resize: vertical;
+}
+
+#addTask {
+  padding: 13px;
+  color: #00131c;
+  background: #00dfff;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+#addTask:hover {
+  background: #75f3ff;
+  box-shadow: 0 0 15px rgba(0, 225, 255, 0.4);
+}
+
+.task-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.task-stat {
+  text-align: center;
+  padding: 17px 8px;
+  background: rgba(10, 35, 53, 0.8);
+  border: 1px solid rgba(0, 225, 255, 0.2);
+  border-radius: 9px;
+}
+
+.task-stat span {
+  color: #00eaff;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.task-stat p {
+  color: #7898ad;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.tasks-list-header {
+  border-bottom: 1px solid rgba(0, 225, 255, 0.2);
+}
+
+.tasks-list-header h3 {
+  color: #00eaff;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.tasks-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.empty-tasks {
+  color: #7898ad;
+  text-align: center;
+  padding: 20px;
+}
+
+.task-card {
+  padding: 17px;
+  background: rgba(10, 35, 53, 0.8);
+  border: 1px solid rgba(0, 225, 255, 0.2);
+  border-radius: 9px;
+}
+
+.task-card h4 {
+  color: #00eaff;
+  margin: 0 0 8px;
+}
+
+.task-card p {
+  color: #c1d5e2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.task-card.completed {
+  opacity: 0.65;
+  border-color: rgba(0, 255, 179, 0.4);
+}
+
+.task-card.completed h4 {
+  text-decoration: line-through;
+  color: #00ffb3;
+}
+
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-actions button {
+  padding: 7px 12px;
+  color: #00eaff;
+  background: transparent;
+  border: 1px solid rgba(0, 225, 255, 0.4);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.task-actions .task-delete {
+  color: #ff8294;
+  border-color: rgba(255, 100, 130, 0.4);
+}
+
+@media (max-width: 600px) {
+  .tasks-panel {
+    padding: 16px;
+  }
+
+  .tasks-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

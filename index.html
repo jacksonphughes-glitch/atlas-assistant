@@ -148,5 +148,63 @@
 </section>
 <!-- END ATLAS NOTES CENTER -->
 
+  
+<!-- ATLAS TASK MANAGER -->
+<section class="tasks-panel" id="tasksPanel">
+
+  <div class="tasks-header">
+    <div>
+      <h2>MISSION CONTROL</h2>
+      <p>ATLAS TASK MANAGEMENT SYSTEM</p>
+    </div>
+    <span class="tasks-status">SYSTEM READY</span>
+  </div>
+
+  <div class="task-editor">
+    <input
+      type="text"
+      id="taskTitle"
+      placeholder="Enter mission or task..."
+      maxlength="100"
+    >
+
+    <textarea
+      id="taskDescription"
+      placeholder="Task details..."
+      rows="3"
+      maxlength="2000"
+    ></textarea>
+
+    <button id="addTask">+ ADD MISSION</button>
+  </div>
+
+  <div class="task-stats">
+    <div class="task-stat">
+      <span id="totalTasks">0</span>
+      <p>TOTAL</p>
+    </div>
+
+    <div class="task-stat">
+      <span id="completedTasks">0</span>
+      <p>COMPLETED</p>
+    </div>
+
+    <div class="task-stat">
+      <span id="pendingTasks">0</span>
+      <p>PENDING</p>
+    </div>
+  </div>
+
+  <div class="tasks-list-header">
+    <h3>ACTIVE MISSIONS</h3>
+  </div>
+
+  <div id="tasksList" class="tasks-list">
+    <p class="empty-tasks">No missions currently assigned.</p>
+  </div>
+
+</section>
+<!-- END ATLAS TASK MANAGER -->
+
 </body>
 </html>
