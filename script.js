@@ -113,25 +113,25 @@ function respond(command) {
     return "I am ATLAS 0.3, your personal assistant prototype. My AI connection is being developed.";
   }
 
-if (/^add\s+\d+\s+\d+$/.test(words)) {    const parts = words.split(/\s+/);
+
+  // ATLAS CALCULATOR
+
+
+  // ATLAS CALCULATOR
+
+  if (/^add\s+\d+\s+\d+$/.test(words)) {
+    const parts = words.split(/\s+/);
     const a = Number(parts[1]);
     const b = Number(parts[2]);
 
-    if (
-      parts.length === 3 &&
-      Number.isFinite(a) &&
-      Number.isFinite(b)
-    ) {
-      return "The answer is " + (a + b);
-    }
-
-    return "Please use this format: add 5 10";
+    return "The answer is " + (a + b);
   }
 
   if (words === "clear") {
     messages.replaceChildren();
     return "Conversation cleared. Ready for your next command, sir.";
   }
+
 
   // ATLAS 1.2 - NATURAL LANGUAGE TASK COMMANDS
 
