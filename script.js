@@ -113,8 +113,7 @@ function respond(command) {
     return "I am ATLAS 0.3, your personal assistant prototype. My AI connection is being developed.";
   }
 
-  if (words.startsWith("add ")) {
-    const parts = words.split(/\s+/);
+if (/^add\s+\d+\s+\d+$/.test(words)) {    const parts = words.split(/\s+/);
     const a = Number(parts[1]);
     const b = Number(parts[2]);
 
