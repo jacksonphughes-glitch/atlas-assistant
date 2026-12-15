@@ -304,12 +304,16 @@ function getMemories() {
   }
 }
 
+
 function saveMemories(memories) {
-  localStorage.setItem(updateDashboard();
+  localStorage.setItem(
     ATLAS_MEMORY_KEY,
     JSON.stringify(memories)
   );
+
+  updateDashboard();
 }
+
 
 function rememberInformation(information) {
   const memories = getMemories();
@@ -365,12 +369,16 @@ function getNotes() {
   }
 }
 
+
 function saveNotes(notes) {
-  localStorage.setItem(updateDashboard();
+  localStorage.setItem(
     ATLAS_NOTES_KEY,
     JSON.stringify(notes)
   );
+
+  updateDashboard();
 }
+
 
 function renderNotes() {
   const notes = getNotes();
@@ -524,12 +532,16 @@ function getTasks() {
   }
 }
 
+
 function saveTasks(tasks) {
-  localStorage.setItem(updateDashboard();
+  localStorage.setItem(
     ATLAS_TASKS_KEY,
     JSON.stringify(tasks)
   );
+
+  updateDashboard();
 }
+
 
 function renderTasks() {
   const tasks = getTasks();
