@@ -134,6 +134,67 @@ function respond(command) {
     return "Conversation cleared. Ready for your next command, sir.";
   }
 
+  // ATLAS 1.2 - NATURAL LANGUAGE TASK COMMANDS
+
+  if (
+    words.startsWith("add a mission to ") ||
+    words.startsWith("add a task to ") ||
+    words.startsWith("create a task to ")
+  ) {
+    const title = command
+      .replace(/^add a mission to |^add a task to |^create a task to /i, "")
+      .trim();
+
+    if (!title) {
+      return "What mission would you like me to create, sir?";
+    }
+
+    const tasks = getTasks();
+
+    tasks.push({
+      id: Date.now(),
+      title: title,
+      description: "",
+      completed: false
+    });
+
+    saveTasks(tasks);
+
+    return "Mission added successfully, sir: " + title;
+  }
+
+  if (
+    words === "show my tasks" ||
+    words === "show my missions" ||
+    words === "what are my tasks" ||
+    words === "what missions do i have"
+  ) {
+    const tasks = getTasks();
+
+    if (tasks.length === 0) {
+      return "Your mission list is currently empty, sir.";
+    }
+
+    return "Your missions: " + tasks
+      .map(task => (task.completed ? "Completed: " : "Pending: ") + task.title)
+      .join(". ");
+  }
+
+  if (
+    words === "show unfinished missions" ||
+    words === "what tasks are left" ||
+    words === "show pending tasks"
+  ) {
+    const pending = getTasks().filter(task => !task.completed);
+
+    if (pending.length === 0) {
+      return "You have no unfinished missions, sir.";
+    }
+
+    return "Your unfinished missions: " +
+      pending.map(task => task.title).join(", ");
+  }
+
   // Unknown commands go to the backend
   return null;
 }
