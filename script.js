@@ -346,3 +346,163 @@ function forgetMemories() {
 
 console.log("ATLAS 1.0 PERSONAL MEMORY SYSTEM ONLINE");
 
+// ========================================
+// ATLAS 1.0 - NOTES ENGINE
+// ========================================
+
+const ATLAS_NOTES_KEY = "atlas_saved_notes";
+
+let editingNoteId = null;
+
+function getNotes() {
+  try {
+    return JSON.parse(
+      localStorage.getItem(ATLAS_NOTES_KEY) || "[]"
+    );
+  } catch (error) {
+    console.error("ATLAS NOTES ERROR:", error);
+    return [];
+  }
+}
+
+function saveNotes(notes) {
+  localStorage.setItem(
+    ATLAS_NOTES_KEY,
+    JSON.stringify(notes)
+  );
+}
+
+function renderNotes() {
+  const notes = getNotes();
+  const notesList = document.getElementById("notesList");
+  const noteCount = document.getElementById("noteCount");
+
+  if (!notesList || !noteCount) return;
+
+  noteCount.textContent =
+    notes.length + (notes.length === 1 ? " NOTE" : " NOTES");
+
+  notesList.replaceChildren();
+
+  if (notes.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty-notes";
+    empty.textContent = "No notes saved yet.";
+    notesList.appendChild(empty);
+    return;
+  }
+
+  notes.forEach(note => {
+    const card = document.createElement("div");
+    card.className = "note-card";
+
+    const title = document.createElement("h4");
+    title.textContent = note.title;
+
+    const content = document.createElement("p");
+    content.textContent = note.content;
+
+    const editButton = document.createElement("button");
+    editButton.className = "note-delete";
+    editButton.textContent = "EDIT";
+    editButton.dataset.action = "edit";
+    editButton.dataset.id = note.id;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "note-delete";
+    deleteButton.textContent = "DELETE";
+    deleteButton.dataset.action = "delete";
+    deleteButton.dataset.id = note.id;
+
+    card.append(title, content, editButton, deleteButton);
+    notesList.appendChild(card);
+  });
+}
+
+// Save or update a note
+document.getElementById("saveNote").addEventListener("click", () => {
+  const titleInput = document.getElementById("noteTitle");
+  const contentInput = document.getElementById("noteContent");
+
+  const title = titleInput.value.trim() || "Untitled Note";
+  const content = contentInput.value.trim();
+
+  if (!content) {
+    alert("Please write something in your note first.");
+    return;
+  }
+
+  const notes = getNotes();
+
+  if (editingNoteId !== null) {
+    const note = notes.find(n => n.id === editingNoteId);
+
+    if (note) {
+      note.title = title;
+      note.content = content;
+    }
+
+    editingNoteId = null;
+  } else {
+    notes.unshift({
+      id: Date.now(),
+      title: title,
+      content: content
+    });
+  }
+
+  saveNotes(notes);
+
+  titleInput.value = "";
+  contentInput.value = "";
+
+  document.getElementById("saveNote").textContent = "+ SAVE NOTE";
+
+  renderNotes();
+});
+
+// Edit or delete notes
+document.getElementById("notesList").addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+
+  if (!button) return;
+
+  const noteId = Number(button.dataset.id);
+  const action = button.dataset.action;
+  const notes = getNotes();
+
+  if (action === "edit") {
+    const note = notes.find(n => n.id === noteId);
+
+    if (!note) return;
+
+    editingNoteId = noteId;
+
+    document.getElementById("noteTitle").value = note.title;
+    document.getElementById("noteContent").value = note.content;
+    document.getElementById("saveNote").textContent = "UPDATE NOTE";
+  }
+
+  if (action === "delete") {
+    const confirmed = confirm("Delete this note, sir?");
+
+    if (!confirmed) return;
+
+    saveNotes(notes.filter(n => n.id !== noteId));
+
+    if (editingNoteId === noteId) {
+      editingNoteId = null;
+      document.getElementById("noteTitle").value = "";
+      document.getElementById("noteContent").value = "";
+      document.getElementById("saveNote").textContent = "+ SAVE NOTE";
+    }
+
+    renderNotes();
+  }
+});
+
+// Load saved notes when ATLAS opens
+renderNotes();
+
+console.log("ATLAS NOTES CENTER ONLINE");
+
