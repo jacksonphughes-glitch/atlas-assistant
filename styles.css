@@ -714,3 +714,159 @@ ATLAS 0.3 - HOLOGRAPHIC HUD
 .input-area {
   flex-wrap: wrap;
 }
+
+/* ========================================
+   ATLAS 1.0 - NOTES CENTER
+======================================== */
+
+.notes-panel {
+  width: 100%;
+  max-width: 1050px;
+  margin: 35px auto;
+  padding: 25px;
+  background: rgba(5, 20, 35, 0.92);
+  border: 1px solid rgba(0, 225, 255, 0.35);
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0, 190, 255, 0.08);
+}
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.notes-header h2 {
+  color: #00eaff;
+  letter-spacing: 3px;
+  margin: 0;
+  font-size: 21px;
+}
+
+.notes-header p {
+  color: #7898ad;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.notes-status {
+  color: #00ffb3;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.notes-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notes-editor input,
+.notes-editor textarea {
+  width: 100%;
+  padding: 14px;
+  color: #e5f5ff;
+  background: #071421;
+  border: 1px solid rgba(0, 225, 255, 0.25);
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.notes-editor input:focus,
+.notes-editor textarea:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 12px rgba(0, 225, 255, 0.12);
+}
+
+.notes-editor textarea {
+  resize: vertical;
+}
+
+#saveNote {
+  padding: 13px;
+  color: #00131c;
+  background: #00dfff;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+#saveNote:hover {
+  background: #75f3ff;
+  box-shadow: 0 0 15px rgba(0, 225, 255, 0.4);
+}
+
+.notes-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  border-bottom: 1px solid rgba(0, 225, 255, 0.2);
+}
+
+.notes-list-header h3 {
+  color: #00eaff;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+#noteCount {
+  color: #7898ad;
+  font-size: 11px;
+}
+
+.notes-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.empty-notes {
+  color: #7898ad;
+  text-align: center;
+  padding: 20px;
+}
+
+.note-card {
+  padding: 17px;
+  background: rgba(10, 35, 53, 0.8);
+  border: 1px solid rgba(0, 225, 255, 0.2);
+  border-radius: 9px;
+}
+
+.note-card h4 {
+  color: #00eaff;
+  margin: 0 0 10px;
+}
+
+.note-card p {
+  color: #c1d5e2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-delete {
+  padding: 7px 12px;
+  color: #ff8294;
+  background: transparent;
+  border: 1px solid rgba(255, 100, 130, 0.4);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .notes-panel {
+    padding: 16px;
+  }
+
+  .notes-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
