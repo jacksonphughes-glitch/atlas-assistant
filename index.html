@@ -106,5 +106,47 @@
     </footer>
 
   </div>
+  
+<!-- ATLAS NOTES CENTER -->
+<section class="notes-panel" id="notesPanel">
+
+  <div class="notes-header">
+    <div>
+      <h2>PERSONAL NOTES</h2>
+      <p>ATLAS KNOWLEDGE CENTER</p>
+    </div>
+    <span class="notes-status">SYSTEM READY</span>
+  </div>
+
+  <div class="notes-editor">
+    <input
+      type="text"
+      id="noteTitle"
+      placeholder="Enter note title..."
+      maxlength="80"
+    >
+
+    <textarea
+      id="noteContent"
+      placeholder="Write your thoughts, plans, or ideas..."
+      rows="5"
+      maxlength="5000"
+    ></textarea>
+
+    <button id="saveNote">+ SAVE NOTE</button>
+  </div>
+
+  <div class="notes-list-header">
+    <h3>YOUR SAVED NOTES</h3>
+    <span id="noteCount">0 NOTES</span>
+  </div>
+
+  <div id="notesList" class="notes-list">
+    <p class="empty-notes">No notes saved yet.</p>
+  </div>
+
+</section>
+<!-- END ATLAS NOTES CENTER -->
+
 </body>
 </html>
