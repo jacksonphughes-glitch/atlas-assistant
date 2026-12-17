@@ -194,6 +194,64 @@ function respond(command) {
       pending.map(task => task.title).join(", ");
   }
 
+  // ATLAS 1.2 - INTELLIGENT NOTES
+
+  if (
+    words.startsWith("create a note called ") ||
+    words.startsWith("make a note called ")
+  ) {
+    const title = command
+      .replace(/^create a note called |^make a note called /i, "")
+      .trim();
+
+    if (!title) {
+      return "What should I call the note, sir?";
+    }
+
+    const notes = getNotes();
+
+    const newNote = {
+      id: Date.now(),
+      title: title,
+      content: ""
+    };
+
+    notes.push(newNote);
+    saveNotes(notes);
+
+    return "I've created a note called " + title + ", sir.";
+  }
+
+  if (
+    words === "show my notes" ||
+    words === "list my notes" ||
+    words === "what are my notes"
+  ) {
+    const notes = getNotes();
+
+    if (notes.length === 0) {
+      return "You don't have any saved notes yet, sir.";
+    }
+
+    return "Your saved notes are: " +
+      notes.map(note => note.title).join(", ");
+  }
+
+  if (words.startsWith("find my note ")) {
+    const search = words.replace("find my note ", "").trim();
+
+    const notes = getNotes();
+
+    const match = notes.find(note =>
+      note.title.toLowerCase().includes(search)
+    );
+
+    if (!match) {
+      return "I couldn't find that note, sir.";
+    }
+
+    return "I found " + match.title + ". " + match.content;
+  }
   // Unknown commands go to the backend
   return null;
 }
