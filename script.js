@@ -338,23 +338,43 @@ document.querySelectorAll(".quick-button").forEach(button => {
 });
 
 // ATLAS text-to-speech
+
 function speak(text) {
   if (!("speechSynthesis" in window)) {
-    console.log("Speech is not supported.");
+    console.error("ATLAS: Speech synthesis unavailable.");
     return;
   }
 
-  window.speechSynthesis.cancel();
+  const synth = window.speechSynthesis;
 
-  const speech = new SpeechSynthesisUtterance(text);
+  synth.cancel();
 
-  speech.rate = 0.95;
-  speech.pitch = 0.85;
+  const speech = new SpeechSynthesisUtterance(String(text));
+
+  speech.lang = "en-US";
+  speech.rate = 1;
+  speech.pitch = 0.9;
   speech.volume = 1;
 
-  window.speechSynthesis.speak(speech);
-}
+  const voices = synth.getVoices();
+  const englishVoice = voices.find(
+    voice => voice.lang === "en-US"
+  );
 
+  if (englishVoice) {
+    speech.voice = englishVoice;
+  }
+
+  speech.onerror = event => {
+    console.error("ATLAS SPEECH ERROR:", event.error);
+  };
+
+  speech.onstart = () => {
+    console.log("ATLAS VOICE STARTED");
+  };
+
+  synth.speak(speech);
+}
 // ATLAS voice recognition
 const Speech =
   window.SpeechRecognition ||
